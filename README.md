@@ -1,22 +1,12 @@
-# 📝 Table of Contents
+# 📚 Wise Quiz - Hệ Thống Học Tập và Quiz Online
 
-1. [Introduction](#introduction)
-2. [Badges](#badges)
-3. [Quick Start Guide](#quick-start-guide)
-4. [Tech Stack](#tech-stack)
-5. [Features](#features)
-6. [Setup Instructions](#setup-instructions)
-   - [macOS](#macos)
-   - [Linux](#linux)
-   - [Windows](#windows)
-7. [Database Configuration](#database-configuration)
-8. [Troubleshooting](#troubleshooting)
-9. [API Documentation](#api-documentation)
+<p align="center">
+	<h1 align="center"><b>Wise Quiz</b></h1>
+	<p align="center">
+		Hệ thống học tập và quiz online mã nguồn mở được xây dựng với công nghệ hiện đại
+	</p>
+</p>
 
-<<<<<<< HEAD
-## 🎉 Introduction
-Welcome to the Wisenihongo project! This repository contains an innovative solution for language learning that harnesses the power of technology.
-=======
 <p align="center">
   <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
@@ -36,83 +26,21 @@ Welcome to the Wisenihongo project! This repository contains an innovative solut
 </p>
 
 ## 📋 Mục Lục
->>>>>>> 4518dca (remove: delete unused files & update README)
 
-## 🏷 Badges
-![License](https://img.shields.io/badge/license-MIT-blue.svg) ![Language](https://img.shields.io/badge/language-JavaScript-yellow.svg)
+- [Giới Thiệu](#giới-thiệu)
+- [Tính Năng](#tính-năng)
+- [Công Nghệ Sử Dụng](#công-nghệ-sử-dụng)
+- [Yêu Cầu Hệ Thống](#yêu-cầu-hệ-thống)
+- [Hướng Dẫn Cài Đặt](#hướng-dẫn-cài-đặt)
+  - [1. Cài Đặt Dependencies](#1-cài-đặt-dependencies)
+  - [2. Cấu Hình Database](#2-cấu-hình-database)
+  - [3. Cấu Hình Biến Môi Trường](#3-cấu-hình-biến-môi-trường)
+  - [4. Khởi Chạy Backend (Spring Boot)](#4-khởi-chạy-backend-spring-boot)
+  - [5. Khởi Chạy Frontend (Next.js)](#5-khởi-chạy-frontend-nextjs)
+- [Cấu Trúc Project](#cấu-trúc-project)
+- [API Documentation](#api-documentation)
+- [Troubleshooting](#troubleshooting)
 
-<<<<<<< HEAD
-## 🚀 Quick Start Guide
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/trkhanghuy/wisenihongo.git
-   cd wisenihongo
-   ```
-2. Install dependencies:
-   ```sh
-   npm install
-   ```
-3. Start the application:
-   ```sh
-   npm start
-   ```
-
-## 🛠 Tech Stack
-| Technology   | Description                                  |
-|--------------|----------------------------------------------|
-| JavaScript   | The main programming language for development |
-| Node.js      | Backend runtime environment                   |
-| Express      | Web framework for Node.js                    |
-| MongoDB      | NoSQL database for data storage               |
-
-## 🌟 Features
-- **User Authentication** 🔐
-- **Data Visualization** 📊
-- **Multi-language Support** 🌍
-
-## 📖 Setup Instructions
-### macOS
-1. Open the terminal.
-2. Install Homebrew:
-   ```sh
-   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-   ```
-3. Install Node.js:
-   ```sh
-   brew install node
-   ```
-4. Follow the quick start guide to run the application.
-
-### Linux
-1. Open the terminal.
-2. Update your package index:
-   ```sh
-   sudo apt update
-   ```
-3. Install Node.js:
-   ```sh
-   sudo apt install nodejs npm
-   ```
-4. Follow the quick start guide to run the application.
-
-### Windows
-1. Download Node.js from [Node.js Official Website](https://nodejs.org/).
-2. Install Node.js and npm will be installed alongside.
-3. Follow the quick start guide to run the application.
-
-## 🗄 Database Configuration
-1. Install MongoDB and setup your database.
-2. Update the connection string in the environment variables.
-
-## 🛠 Troubleshooting
-- If you encounter issues, please check if:
-  - All dependencies are installed.
-  - The correct Node.js version is being used.
-  - MongoDB service is running.
-
-## 📜 API Documentation
-Check out the [API Documentation](https://github.com/trkhanghuy/wisenihongo/wiki) for more details.
-=======
 ---
 
 ## 🎯 Giới Thiệu
@@ -594,4 +522,3 @@ MIT License - Xem file [LICENSE](LICENSE) để biết thêm chi tiết.
 ## 🙏 Cảm Ơn
 
 Cảm ơn bạn đã sử dụng Wise Quiz! Chúc bạn học tập hiệu quả! 🎉
->>>>>>> 4518dca (remove: delete unused files & update README)
