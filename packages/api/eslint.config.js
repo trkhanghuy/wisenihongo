@@ -25,7 +25,7 @@ export default [
       "@typescript-eslint/ban-ts-comment": "off",
       "@typescript-eslint/no-redundant-type-constituents": "off",
       "@typescript-eslint/prefer-optional-chain": "off",
-      "@typescript-eslint/restrict-template-expressions": "off"
-    }
-  }
+      "@typescript-eslint/restrict-template-expressions": "off",
+    },
+  },
 ];
