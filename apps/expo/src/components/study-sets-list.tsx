@@ -67,25 +67,25 @@ function StudySetsList() {
           id: string;
         };
         return (
-        <Link href={`/study-set/${id}`}>
-          <View className="w-[300px] rounded-2xl border-2 border-gray-200 bg-white p-4">
-            <Text className="mb-4 font-bold">{title}</Text>
-            <View className="mb-10 self-start rounded-full bg-indigo-50 px-2 py-[1px]">
-              <Text className="text-xs font-medium">
-                {flashcardCount} terms
-              </Text>
+          <Link href={`/study-set/${id}`}>
+            <View className="w-[300px] rounded-2xl border-2 border-gray-200 bg-white p-4">
+              <Text className="mb-4 font-bold">{title}</Text>
+              <View className="mb-10 self-start rounded-full bg-indigo-50 px-2 py-[1px]">
+                <Text className="text-xs font-medium">
+                  {flashcardCount} terms
+                </Text>
+              </View>
+              <View className="flex-row items-center gap-2">
+                <Image
+                  source={{
+                    uri: "https://reactnative.dev/img/tiny_logo.png",
+                  }}
+                  className="size-6 rounded-full"
+                />
+                <Text className="text-xs font-semibold">{user.name}</Text>
+              </View>
             </View>
-            <View className="flex-row items-center gap-2">
-              <Image
-                source={{
-                  uri: "https://reactnative.dev/img/tiny_logo.png",
-                }}
-                className="size-6 rounded-full"
-              />
-              <Text className="text-xs font-semibold">{user.name}</Text>
-            </View>
-          </View>
-        </Link>
+          </Link>
         );
       }}
     />
