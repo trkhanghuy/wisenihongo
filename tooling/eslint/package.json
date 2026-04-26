@@ -24,9 +24,9 @@
     "typescript-eslint": "^8.21.0"
   },
   "devDependencies": {
+    "@types/eslint__js": "8.42.3",
     "@wisequiz/prettier-config": "workspace:*",
     "@wisequiz/tsconfig": "workspace:*",
-    "@types/eslint__js": "8.42.3",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "typescript": "catalog:"

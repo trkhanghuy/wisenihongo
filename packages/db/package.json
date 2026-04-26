@@ -46,10 +46,10 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@types/pg": "^8.11.11",
     "@wisequiz/eslint-config": "workspace:*",
     "@wisequiz/prettier-config": "workspace:*",
     "@wisequiz/tsconfig": "workspace:*",
-    "@types/pg": "^8.11.11",
     "dotenv-cli": "^8.0.0",
     "drizzle-kit": "^0.30.2",
     "eslint": "catalog:",

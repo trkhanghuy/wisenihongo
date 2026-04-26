@@ -13,11 +13,11 @@
     "@auth/core": "0.37.2"
   },
   "devDependencies": {
+    "@types/node": "^22.10.10",
     "@wisequiz/eslint-config": "workspace:*",
     "@wisequiz/prettier-config": "workspace:*",
     "@wisequiz/tailwind-config": "workspace:*",
     "@wisequiz/tsconfig": "workspace:*",
-    "@types/node": "^22.10.10",
     "eslint": "catalog:",
     "h3": "^1.14.0",
     "nitropack": "^2.10.4",

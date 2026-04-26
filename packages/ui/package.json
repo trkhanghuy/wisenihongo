@@ -36,11 +36,11 @@
     "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
+    "@types/react": "catalog:react18",
     "@wisequiz/eslint-config": "workspace:*",
     "@wisequiz/prettier-config": "workspace:*",
     "@wisequiz/tailwind-config": "workspace:*",
     "@wisequiz/tsconfig": "workspace:*",
-    "@types/react": "catalog:react18",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "react": "catalog:react18",
