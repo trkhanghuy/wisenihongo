@@ -53,3 +53,5 @@ dist/
 # Submission / assignment docs (không push lên GitHub)
 NOP_BAI.md
 YEU_CAU.md
+*.log
+*.sql
