@@ -2,7 +2,7 @@ import type { TRPCRouterRecord } from "@trpc/server";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
-import { protectedProcedure, publicProcedure } from "../trpc";
+import { isomorphicProtectedProcedure, publicProcedure } from "../trpc";
 
 const API_BASE_URL = "http://localhost:8080";
 
@@ -35,7 +35,10 @@ export const japaneseCourseRouter = {
           `${API_BASE_URL}/api/japanese/courses/${input.id}`,
         );
         if (res.status === 404)
-          throw new TRPCError({ code: "NOT_FOUND", message: "Course not found" });
+          throw new TRPCError({
+            code: "NOT_FOUND",
+            message: "Course not found",
+          });
         if (!res.ok) throw new Error("Failed to fetch course");
         return await res.json();
       } catch (error) {
@@ -48,12 +51,12 @@ export const japaneseCourseRouter = {
     }),
 
   // ===== ENROLL =====
-  enroll: protectedProcedure
+  enroll: isomorphicProtectedProcedure
     .input(z.object({ courseId: z.number(), userId: z.string() }))
     .mutation(async ({ input, ctx }) => {
       try {
         const headers: HeadersInit = { "Content-Type": "application/json" };
-        if (ctx.token) headers["Authorization"] = ctx.token;
+        if (ctx.token) headers.Authorization = ctx.token;
 
         const res = await fetch(
           `${API_BASE_URL}/api/japanese/courses/${input.courseId}/enroll`,
@@ -79,7 +82,7 @@ export const japaneseCourseRouter = {
     }),
 
   // ===== MY ENROLLMENTS =====
-  myEnrollments: protectedProcedure
+  myEnrollments: isomorphicProtectedProcedure
     .input(z.object({ userId: z.string() }))
     .query(async ({ input }) => {
       try {
@@ -95,7 +98,7 @@ export const japaneseCourseRouter = {
     }),
 
   // ===== CHECK ACCESS =====
-  checkAccess: protectedProcedure
+  checkAccess: isomorphicProtectedProcedure
     .input(z.object({ courseId: z.number(), userId: z.string() }))
     .query(async ({ input }) => {
       try {

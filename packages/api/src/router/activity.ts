@@ -1,7 +1,10 @@
 import type { TRPCRouterRecord } from "@trpc/server";
 
 import { createActivity } from "@wisequiz/db/mutations";
-import { getTodayActivityQuery, getUserActivityQuery } from "@wisequiz/db/queries";
+import {
+  getTodayActivityQuery,
+  getUserActivityQuery,
+} from "@wisequiz/db/queries";
 
 import { protectedProcedure } from "../trpc";
 

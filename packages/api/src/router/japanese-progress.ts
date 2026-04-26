@@ -2,13 +2,13 @@ import type { TRPCRouterRecord } from "@trpc/server";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
-import { protectedProcedure } from "../trpc";
+import { isomorphicProtectedProcedure } from "../trpc";
 
 const API_BASE_URL = "http://localhost:8080";
 
 export const japaneseProgressRouter = {
   // ===== USER STATS =====
-  stats: protectedProcedure
+  stats: isomorphicProtectedProcedure
     .input(z.object({ userId: z.string() }))
     .query(async ({ input }) => {
       try {
@@ -31,7 +31,7 @@ export const japaneseProgressRouter = {
     }),
 
   // ===== HISTORY =====
-  history: protectedProcedure
+  history: isomorphicProtectedProcedure
     .input(z.object({ userId: z.string() }))
     .query(async ({ input }) => {
       try {
@@ -47,12 +47,12 @@ export const japaneseProgressRouter = {
     }),
 
   // ===== RESET KANJI =====
-  resetKanji: protectedProcedure
+  resetKanji: isomorphicProtectedProcedure
     .input(z.object({ userId: z.string(), kanjiId: z.number() }))
     .mutation(async ({ input, ctx }) => {
       try {
         const headers: HeadersInit = {};
-        if (ctx.token) headers["Authorization"] = ctx.token;
+        if (ctx.token) headers.Authorization = ctx.token;
 
         const res = await fetch(
           `${API_BASE_URL}/api/japanese/progress/${input.userId}/kanji/${input.kanjiId}`,

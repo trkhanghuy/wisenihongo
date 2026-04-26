@@ -7,11 +7,11 @@ import { drizzle } from "drizzle-orm/neon-serverless";
 import * as schema from "./schema";
 
 const connectionString = process.env.POSTGRES_URL;
-const pool = connectionString ? new Pool({ connectionString }) : undefined;
+const pool = connectionString
+  ? new Pool({ connectionString })
+  : (undefined as any);
 
-export const db = pool
-  ? drizzle({ client: pool, schema, casing: "snake_case" })
-  : (undefined as unknown as ReturnType<typeof drizzle>);
+export const db = drizzle({ client: pool, schema, casing: "snake_case" });
 
 export type Schema = typeof schema;
 

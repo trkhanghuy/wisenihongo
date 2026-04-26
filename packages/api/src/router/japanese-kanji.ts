@@ -2,7 +2,7 @@ import type { TRPCRouterRecord } from "@trpc/server";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
-import { protectedProcedure, publicProcedure } from "../trpc";
+import { isomorphicProtectedProcedure, publicProcedure } from "../trpc";
 
 const API_BASE_URL = "http://localhost:8080";
 
@@ -41,7 +41,10 @@ export const japaneseKanjiRouter = {
           `${API_BASE_URL}/api/japanese/kanji/${input.id}`,
         );
         if (res.status === 404)
-          throw new TRPCError({ code: "NOT_FOUND", message: "Kanji not found" });
+          throw new TRPCError({
+            code: "NOT_FOUND",
+            message: "Kanji not found",
+          });
         if (!res.ok) throw new Error("Failed to fetch kanji");
         return await res.json();
       } catch (error) {
@@ -62,7 +65,10 @@ export const japaneseKanjiRouter = {
           `${API_BASE_URL}/api/japanese/kanji/character/${encodeURIComponent(input.character)}`,
         );
         if (res.status === 404)
-          throw new TRPCError({ code: "NOT_FOUND", message: "Kanji not found" });
+          throw new TRPCError({
+            code: "NOT_FOUND",
+            message: "Kanji not found",
+          });
         if (!res.ok) throw new Error("Failed to fetch kanji");
         return await res.json();
       } catch (error) {
@@ -75,7 +81,7 @@ export const japaneseKanjiRouter = {
     }),
 
   // ===== DUE FOR REVIEW =====
-  dueForReview: protectedProcedure
+  dueForReview: isomorphicProtectedProcedure
     .input(z.object({ userId: z.string() }))
     .query(async ({ input }) => {
       try {
@@ -91,7 +97,7 @@ export const japaneseKanjiRouter = {
     }),
 
   // ===== SUBMIT REVIEW (SM-2) =====
-  submitReview: protectedProcedure
+  submitReview: isomorphicProtectedProcedure
     .input(
       z.object({
         userId: z.string(),
@@ -102,7 +108,7 @@ export const japaneseKanjiRouter = {
     .mutation(async ({ input, ctx }) => {
       try {
         const headers: HeadersInit = { "Content-Type": "application/json" };
-        if (ctx.token) headers["Authorization"] = ctx.token;
+        if (ctx.token) headers.Authorization = ctx.token;
 
         const res = await fetch(`${API_BASE_URL}/api/japanese/kanji/review`, {
           method: "POST",
@@ -120,7 +126,7 @@ export const japaneseKanjiRouter = {
     }),
 
   // ===== SUBMIT STROKE =====
-  submitStroke: protectedProcedure
+  submitStroke: isomorphicProtectedProcedure
     .input(
       z.object({
         userId: z.string(),
@@ -131,7 +137,7 @@ export const japaneseKanjiRouter = {
     .mutation(async ({ input, ctx }) => {
       try {
         const headers: HeadersInit = { "Content-Type": "application/json" };
-        if (ctx.token) headers["Authorization"] = ctx.token;
+        if (ctx.token) headers.Authorization = ctx.token;
 
         const res = await fetch(`${API_BASE_URL}/api/japanese/kanji/stroke`, {
           method: "POST",
@@ -149,12 +155,12 @@ export const japaneseKanjiRouter = {
     }),
 
   // ===== SEED (admin) =====
-  seed: protectedProcedure
+  seed: isomorphicProtectedProcedure
     .input(z.array(z.unknown()))
     .mutation(async ({ input, ctx }) => {
       try {
         const headers: HeadersInit = { "Content-Type": "application/json" };
-        if (ctx.token) headers["Authorization"] = ctx.token;
+        if (ctx.token) headers.Authorization = ctx.token;
 
         const res = await fetch(`${API_BASE_URL}/api/japanese/kanji/seed`, {
           method: "POST",

@@ -59,7 +59,14 @@ function StudySetsList() {
       showsHorizontalScrollIndicator={false}
       ItemSeparatorComponent={() => <View className="w-4" />}
       className="mr-4 pl-4"
-      renderItem={({ item: { title, flashcardCount, user, id } }) => (
+      renderItem={({ item }) => {
+        const { title, flashcardCount, user, id } = item as {
+          title: string;
+          flashcardCount: number;
+          user: { name: string; image: string | null };
+          id: string;
+        };
+        return (
         <Link href={`/study-set/${id}`}>
           <View className="w-[300px] rounded-2xl border-2 border-gray-200 bg-white p-4">
             <Text className="mb-4 font-bold">{title}</Text>
@@ -79,7 +86,8 @@ function StudySetsList() {
             </View>
           </View>
         </Link>
-      )}
+        );
+      }}
     />
   );
 }

@@ -9,11 +9,11 @@ export const env = createEnv({
     AUTH_GITHUB_SECRET: z.string().min(1),
     AUTH_RESEND_KEY: z.string().min(1),
     AUTH_EMAIL_FROM: z.string().min(1),
-    AUTH_SECRET: z.string().min(32),  
+    AUTH_SECRET: z.string().min(32),
     NODE_ENV: z.enum(["development", "production"]).optional(),
   },
   client: {},
-  
+
   // Thêm mapping cho tất cả biến
   experimental__runtimeEnv: {
     AUTH_GOOGLE_ID: process.env.AUTH_GOOGLE_ID,
@@ -25,7 +25,7 @@ export const env = createEnv({
     AUTH_SECRET: process.env.AUTH_SECRET,
     NODE_ENV: process.env.NODE_ENV,
   },
-  
+
   skipValidation:
     !!process.env.CI || process.env.npm_lifecycle_event === "lint",
 });

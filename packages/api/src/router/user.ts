@@ -19,9 +19,11 @@ export const userRouter = {
         const headers: HeadersInit = {
           "Content-Type": "application/json",
         };
-        
+
         if (token) {
-          headers["Authorization"] = token.startsWith("Bearer ") ? token : `Bearer ${token}`;
+          headers.Authorization = token.startsWith("Bearer ")
+            ? token
+            : `Bearer ${token}`;
         }
 
         // Gọi API backend để lấy user
@@ -50,15 +52,16 @@ export const userRouter = {
         }
 
         const data = await response.json();
-        
+
         // Transform backend user data to frontend format
         return {
           id: data.id?.toString() || input.id,
           username: data.username || "",
           email: data.email || "",
-          name: data.firstname && data.lastname
-            ? `${data.firstname} ${data.lastname}`
-            : data.username || "",
+          name:
+            data.firstname && data.lastname
+              ? `${data.firstname} ${data.lastname}`
+              : data.username || "",
           firstname: data.firstname || "",
           lastname: data.lastname || "",
           image: data.image || null,

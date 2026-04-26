@@ -1,4 +1,3 @@
-
 import { activityRouter } from "./router/activity";
 import { authRouter } from "./router/auth";
 import { flashcardRouter } from "./router/flashcard";

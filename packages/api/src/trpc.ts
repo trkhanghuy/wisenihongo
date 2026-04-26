@@ -135,28 +135,36 @@ export const publicProcedure = t.procedure.use(timingMiddleware);
 export const protectedProcedure = t.procedure
   .use(timingMiddleware)
   .use(({ ctx, next, path }) => {
-    // Check if user is authenticated via NextAuth session OR WiseQuiz JWT token
-    const hasNextAuthSession = !!ctx.session?.user;
-    const hasWiseQuizToken = !!ctx.token && ctx.token.startsWith("Bearer ");
-    
-    console.log(`[protectedProcedure] ${path} - Auth check:`, {
-      hasNextAuthSession,
-      hasWiseQuizToken,
-      tokenPresent: !!ctx.token,
-      tokenPrefix: ctx.token?.substring(0, 20),
-    });
-    
-    if (!hasNextAuthSession && !hasWiseQuizToken) {
-      console.error(`[protectedProcedure] ${path} - UNAUTHORIZED: No session or token`);
+    if (!ctx.session?.user) {
+      console.error(`[protectedProcedure] ${path} - UNAUTHORIZED: No session`);
       throw new TRPCError({ code: "UNAUTHORIZED" });
     }
-    
-    console.log(`[protectedProcedure] ${path} - ✅ Authorized`);
-    
+
     return next({
       ctx: {
         // infers the `session` as non-nullable if NextAuth session exists
-        session: ctx.session ? { ...ctx.session, user: ctx.session.user } : null,
+        session: { ...ctx.session, user: ctx.session.user },
+        token: ctx.token,
+      },
+    });
+  });
+
+/**
+ * Isomorphic protected procedure (NextAuth + Java Token)
+ */
+export const isomorphicProtectedProcedure = t.procedure
+  .use(timingMiddleware)
+  .use(({ ctx, next, path }) => {
+    const hasNextAuthSession = !!ctx.session?.user;
+    const hasWiseQuizToken = !!ctx.token && ctx.token.startsWith("Bearer ");
+
+    if (!hasNextAuthSession && !hasWiseQuizToken) {
+      throw new TRPCError({ code: "UNAUTHORIZED" });
+    }
+
+    return next({
+      ctx: {
+        session: ctx.session,
         token: ctx.token,
       },
     });
